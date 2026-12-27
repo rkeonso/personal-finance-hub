@@ -15,6 +15,13 @@ Originally developed in vanilla JavaScript, this project was refactored into mod
 *   **Interactive Design System**: Custom CSS variables, Flexbox/Grid layouts, accessible badges, and tactile hover/active micro-interactions.
 *   **Responsive Mobile-First UI**: Built using custom `@media` queries and fluid grid columns to ensure seamless usability across desktop and mobile viewports.
 *   **Persistent Local Storage**: Fully integrated using React `useEffect` and initializer functions to automatically sync transactions with browser `localStorage`.
+*  **Natural-Language Finance Command Bar (`POST /api/command`)**: Users can query their transactions in plain English (e.g., *"Show dining expenses over $40"* or *"How much did I spend on groceries last month?"*) without exposing the database to raw SQL or mutations.
+
+### How It Works (Read-Only AI Guardrails)
+1. **Authentication & Input Bounds:** Protected by existing `httpOnly` JWT cookie middleware (`requireAuth`) and a 300-character prompt limit—failing fast before invoking the LLM.
+2. **Structured Intent Parsing:** Uses the `@google/genai` SDK (`gemini-3.8-flash`, `temperature: 0`, `responseSchema`) with today's ISO date injected into the system instruction to resolve relative dates accurately.
+3. **Deterministic Validation:** Every model response is double-validated against a strict **Zod** schema (`FinanceCommandSchema.safeParse`) enforcing allowed intents (`FILTER_TRANSACTIONS`, `CATEGORY_SUMMARY`, `UNSUPPORTED`), non-negative amounts, and `YYYY-MM-DD` dates.
+4. **Scoped Prisma Execution:** Validated fields pass into a pure `buildTransactionWhere(userId, command)` helper hard-scoped to `req.user.userId`. Aggregations run in PostgreSQL and return fixed-point decimal strings rather than letting the LLM perform math.
 
 ## 🛠️ Technical Stack Used
 
