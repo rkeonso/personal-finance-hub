@@ -10,9 +10,28 @@ const app = express();
 
 app.use(cookieParser());
 
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://personal-finance-hub-amber.vercel.app',
+  process.env.CLIENT_URL,
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173', // Must match your Vite origin exactly
+    origin(origin, callback) {
+      // Allow requests with no origin (curl, Postman, health checks)
+      if (!origin) return callback(null, true);
+
+      const isAllowed =
+        allowedOrigins.includes(origin) ||
+        /^https:\/\/personal-finance-.*\.vercel\.app$/.test(origin);
+
+      if (isAllowed) {
+        return callback(null, true);
+      }
+
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true, // Required for httpOnly cookies
   })
 );
