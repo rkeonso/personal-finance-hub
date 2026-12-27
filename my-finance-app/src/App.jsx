@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import CommandBar from './components/CommandBar';
 import SummaryCard from './components/SummaryCard';
 import CsvUploader from './components/CsvUploader';
 import { fetchTransactions, fetchMonthlySummary, createTransaction, loginUser } from './api/services'; // Added createTransaction import
@@ -119,13 +120,15 @@ useEffect(() => {
         </div>
       )}
 
+      {/* React Finance Command Bar UI */}
+      <CommandBar />
+
       {/* Financial Summary Cards */}
       <section className="summary-section">
         <SummaryCard title="Net Balance" amount={netBalance} type="balance" />
         <SummaryCard title="Total Income" amount={incomeTotal} type="income" />
         <SummaryCard title="Total Expenses" amount={expenseTotal} type="expense" />
       </section>
-
       {/* Expenses Chart (Now using the rich data fetched from loadData) */}
       <ExpensesChart summaryData={chartData} rawTransactions={transactions} />
       

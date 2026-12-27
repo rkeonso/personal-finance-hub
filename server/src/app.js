@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 
+import commandRouter from './routes/command.js';
 import authRoutes from './routes/auth.js';
 import transactionRoutes from './routes/transactions.js';
 
@@ -29,5 +30,7 @@ app.get('/api/v1/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 
 app.use('/api/transactions', transactionRoutes);
+
+app.use('/api/command', commandRouter);
 
 export default app;
