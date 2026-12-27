@@ -2,11 +2,11 @@ import axios from 'axios';
 
 // Read the backend URL from environment variables, removing any trailing slash
 const backendBase = import.meta.env.VITE_API_URL
-  ? import.meta.env.VITE_API_URL.replace(/\/+$/, '')
+  ? import.meta.env.VITE_API_URL.replace(/\/+$/, '').replace(/\/api$/, '')
   : '';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: backendBase ? `${backendBase}/api` : '/api',
   withCredentials: true,
 });
 
